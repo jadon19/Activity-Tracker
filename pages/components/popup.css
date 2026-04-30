@@ -1,0 +1,99 @@
+.app-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(3px);
+}
+
+.app-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  background: white;
+  padding: 22px 20px;
+  border-radius: 12px;
+  width: 280px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: popupScale 0.2s ease;
+}
+
+.app-popup-message {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.app-button-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.app-popup-ok {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.app-popup-ok:hover {
+  background: #1e40af;
+}
+
+.app-popup-cancel {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #f3f4f6;
+  color: #374151;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.app-popup-cancel:hover {
+  background: #e5e7eb;
+}
+
+.app-popup-reset-style {
+  background: #dc2626 !important;
+  color: white !important;
+}
+
+.app-popup-reset-style:hover {
+  background: #b91c1c !important;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes popupScale {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

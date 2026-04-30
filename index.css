@@ -1,0 +1,139 @@
+body{
+    font-family: sans-serif;
+    background-color: white;
+}
+p{
+    padding:0px;
+    margin:0px;
+}
+
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    width:250px;
+    gap:10px;
+    background-color: rgb(243, 243, 243);
+    padding:12px;
+    border-radius: 15px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+}
+.title-menu{
+    font-size: 20px;
+    font-weight: 700;
+}
+.icon-menu{
+    height:20px;
+    cursor: pointer;
+}
+.menu{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+
+}
+.logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+
+    padding: 6px 10px;
+    margin: 5px;
+
+    border-left: 3px solid #2563eb;
+}
+.sidebar-icon{
+    height: 20px;
+    background-color: transparent;
+    cursor: pointer;
+}
+.search-bar{
+    height:30px;
+    border:none;
+    font-size: 14px;
+    background-color: rgb(243, 243, 243);
+}
+.search-bar:focus{
+    outline:none;
+}
+
+.title-task{
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    flex:1;
+}
+.task{
+    font-weight: 700;
+    font-size: 16px;
+    color:rgb(100, 100, 100);
+}
+.task-content{
+    display: grid;
+    grid-template-rows:30px 30px 30px 30px;
+    padding-left:10px;
+    gap:2px;
+}
+
+.sidebar-title{
+    display:flex;
+    justify-content: space-between;
+    padding-right:10px;
+    cursor: pointer;
+}
+.sub-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+.sidebar-count {
+    margin-left: auto;
+
+    background-color: #e5e7eb;
+    color: #374151;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    padding: 2px 8px;
+    border-radius: 999px;
+
+    min-width: 20px;
+    text-align: center;
+
+    transition: 0.2s;
+}
+.account{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+.setting{
+     width: 100%;
+}
+
+.website-layout{
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    margin-left: 300px;
+    padding:10px;
+    align-items: top;
+    column-gap: 30px;
+    height: 100vh;
+    margin-right:10px;
+    background-color: white;
+}
+button{
+    background: transparent;
+    border:none;
+    padding:0px;
+}

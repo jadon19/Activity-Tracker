@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ToDo Application</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="pages/css pages/upcoming.css">
+    <link rel="stylesheet" href="pages/css pages/today.css">
+    <link rel="stylesheet" href="pages/css pages/create-task.css">
+    <link rel="stylesheet" href="pages/css pages/stickywall.css">
+    <link rel="stylesheet" href="pages/components/popup.css">
+    <link rel="stylesheet" href="pages/css pages/progress.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="menu">
+            <div class="title-menu">
+                <p>Menu</p>
+            </div>
+            <div>
+                <img class="icon-menu" src="assets/menu-icon.png" alt="">
+            </div>
+        </div>
+        <div class="logo">
+            Activity Manager
+            
+        </div>
+        <div class="title-task">
+            <div class="task">
+                Tasks
+            </div>
+            <div class="task-content">
+
+                <div class="sidebar-title">
+                    <button class="sub-title js-today">
+    <div><img class="sidebar-icon" src="assets/today-icon.png"></div>
+    <div class="label">Today</div>
+    <span class="sidebar-count js-today-count">0</span>
+</button>
+
+                </div>
+                <div class="sidebar-title">
+                    <button class="sub-title js-upcoming">
+    <img class="sidebar-icon" src="assets/upcomingtask-icon.png">
+    <div class="label">Upcoming</div>
+    <span class="sidebar-count js-upcoming-count">0</span>
+</button>
+                </div>
+                <div class="sidebar-title">
+                    <button class="sub-title js-open-sticky-wall">
+                        <img class="sidebar-icon" src="assets/sticky_note-icon.png" alt="">
+                        <div>Sticky Wall</div>
+                    </button>
+                </div>
+                <div class="sidebar-title">
+                    <button class="sub-title js-progress">
+                        <img class="sidebar-icon" src="assets/upcoming-icon.png" alt="">
+                        <div>Progress</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+       <div class="account">
+            <button class="sub-title setting">
+                <img class="sidebar-icon" src="assets/settings-icon.png" alt="">
+                <div>Settings</div>
+            </button>
+        </div>
+    </div>
+    <!-- this is the default view -->
+    <div class="website-layout view">
+        <div class="todo-list">
+            <div class="page-title">
+                <h1 class="page-heading"></h1>
+                <p class="js-count page-count"></p>
+            </div>
+            <div class="add-task">
+                <button class="page-icon-button"><img class="js-open-task page-icon" src="assets/plus-icon.png"
+                        alt=""></button>
+                <input class="search-task" type="text" placeholder="Search Task">
+            </div>
+            <template class="task-child">
+    <div class="task-item">
+        <div class="task-main-row">
+            <input type="checkbox" class="css-mark-done js-mark-done" data-id="TASK_ID">
+            <!-- The title will now grow to fill space -->
+            <p class="render-title"></p>
+            <button class="open-task-btn">
+                <img class="open-task" src="assets/upcoming-icon.png" alt="open">
+            </button>
+        </div>
+        <div class="task-metadata">
+            <div class="meta-item">
+                <img src="assets/today-icon.png" class="meta-icon">
+                <span class="render-date"></span>
+            </div>
+            <div class="meta-separator"></div>
+            <div class="meta-item js-tag-display">
+                <div class="tag-dot"></div>
+                <span class="render-tag-text"></span>
+            </div>
+        </div>
+    </div>
+</template>
+            <template class="empty-task">
+                <div class="display-empty">
+                    <img src="assets/bell-icon.png" class="icon-empty-list" alt="">
+                    <h3></h3>
+                    <p class="empty-msg"></p>
+                </div>
+            </template>
+            <div class="js-tasks-list css-tasks-list">
+            </div>
+            <div class="buttons">
+                <button class="mark-as-done-task js-done" disabled>Mark as completed</button>
+                <button class="delete-task js-delete" disabled>Delete</button>
+            </div>
+        </div>
+        <template class="open-form">
+            <div class="create-header">
+                <p class="create-task">Create Task</p>
+                <button class=" js-close-icon close-icon-button"><img src="assets/close-icon.png" class="close-icon"
+                        alt=""></button>
+            </div>
+
+            <input class="js-heading heading" type="text" placeholder="Title">
+
+            <textarea class="js-description description" placeholder="Write a description..."></textarea>
+            <div class="js-date due-date">
+                <label>Due Date</label>
+                <input class="date js-date-input" type="date">
+            </div>
+
+            <div class="js-tag tag">
+                <p style="padding-top:3px;">Tag</p>
+                <div class="tag-options">
+                    <button class="tag-btn" data-color="blue">Work</button>
+                    <button class="tag-btn" data-color="orange">Personal</button>
+                    <button class="tag-btn" data-color="red">Urgent</button>
+                </div>
+            </div>
+            <button class="save-btn js-save-task">Save Task</button>
+        </template>
+        <div class="js-create-task js-view-task css-open-task">
+        </div>
+
+    </div>
+
+    <!-- this is sticky wall view -->
+    <template class="note-template">
+        <div class="note-card">
+            
+            <div class="note-menu hidden">
+                <button class="delete-note-btn">Delete</button>
+            </div>
+            <div class="blah">
+                <h2 class="note-title"></h2>
+                <button class="note-menu-btn">⋮</button>
+            </div>
+            <p class="note-desc"></p>
+        </div>
+    </template>
+    <div class="popup hidden">
+        <div class="modal">
+            <button class="close js-close-note">&times;</button>
+
+            <div class="header">
+                <h2 class="popup-title">Create note</h2>
+                <p class="popup-subtitle">Capture your thoughts quickly</p>
+            </div>
+
+            <div class="input-group">
+                <textarea class="note-heading" placeholder=" "></textarea>
+                <label>Title</label>
+            </div>
+
+            <div class="input-group">
+                <textarea class="note-description" placeholder=" "></textarea>
+                <label>Description</label>
+            </div>
+
+            <button class="save-btn js-save-note">Save Note</button>
+        </div>
+    </div>
+
+    <div class="sticky-wall view hidden">
+        <button class="js-open-popup add-note">
+            <div class="plus"></div>
+        </button>
+    </div>
+    <!-- progress view -->
+    <div class="progress view hidden">
+    <div class="progress-header">
+        <h3 class="page-heading">Performance Dashboard</h3>
+        <p class="quote">"Productivity is being able to do things that you were never able to do before."</p>
+    </div>
+
+    <!-- NEW: High-level stat cards -->
+    <div class="quick-stats">
+        <div class="stat-card">
+            <span class="stat-label">Completion Rate</span>
+            <span class="stat-value js-rate">0%</span>
+        </div>
+        
+    </div>
+
+    <div class="stats-grid">
+        <div class="progress-card chart-card">
+            <h3>Task Distribution</h3>
+            <div class="pie-wrapper">
+                <div class="pie-chart js-pie"></div>
+                <div class="pie-center-label">
+                    <span class="js-total-count">0</span>
+                    <small>Total</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-card info-card">
+            <h3>Summary Details</h3>
+            <div class="legend-list">
+                <div class="legend-item">
+                    <div class="item-left"><span class="dot pending"></span> Pending</div>
+                    <div class="item-right js-pending">0</div>
+                </div>
+                <div class="legend-item">
+                    <div class="item-left"><span class="dot completed"></span> Completed</div>
+                    <div class="item-right js-completed">0</div>
+                </div>
+                <div class="legend-item">
+                    <div class="item-left"><span class="dot lapsed"></span> Lapsed</div>
+                    <div class="item-right js-lapsed">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <div class="app-popup hidden">
+        <div class="app-overlay"></div>
+
+        <div class="app-modal">
+            <p class="app-popup-message"></p>
+            <button class="app-popup-ok">OK</button>
+        </div>
+    </div>
+    <script src="index.js" defer></script>
+    <script src="pages/js pages/upcoming.js"></script>
+    <script src="pages/js pages/Mark-complete-task.js"></script>
+    <script src="pages/js pages/delete-task.js"></script>
+    <script src="pages/js pages/stickyWall.js"></script>
+    <script src="pages/js pages/create-task.js"></script>
+    <script src="pages/js pages/progress.js"></script>
+</body>
+
+</html>
